@@ -3,7 +3,6 @@
  * 支持：
  * 1. 多语种智能识别与过滤（彻底修复中文网页翻日语/英语等被跳过不翻译的问题，以及日文汉字被误判为中文的问题）
  * 2. 双翻译引擎联动（本地 Ollama / 自定义模型 + Google 在线翻译）
- * 3. 双 UI 视觉主题实时切换（复古报纸书籍风格 retro-paper / 液态玻璃风格 liquid-glass）
  * 4. 插件 4 种界面语言同步（简体中文 zh-CN / 繁體中文 zh-TW / English en / 日本語 ja）
  * 5. 整页段落双语对照、鼠标划词翻译、Alt 悬停段落翻译、右侧悬浮球与 Alt+A 快捷键
  */
@@ -132,11 +131,12 @@
     selectedModel: "",
     sourceLang: "auto",
     targetLang: "zh-CN",
-    uiTheme: "retro-paper",
+    uiTheme: "liquid-glass",
     uiLang: "zh-CN",
     enableSelection: true,
-    enableAltHover: true,
-    enableFloatingBall: true
+    enableAltHover: false,
+    enableFloatingBall: false,
+    oitBallDock: { edge: "right", ratio: 0.42 }
   };
 
   let isPageTranslated = false;
@@ -217,7 +217,7 @@
   });
 
   function applyThemeToInjectedElements() {
-    const theme = settings.uiTheme || "retro-paper";
+    const theme = settings.uiTheme || "liquid-glass";
     document.documentElement.setAttribute("data-oit-theme", theme);
 
     const nodes = document.querySelectorAll(
@@ -425,7 +425,7 @@
 
     const transNode = document.createElement("div");
     transNode.className = "oit-bilingual-block oit-loading-hint";
-    transNode.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
+    transNode.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
     if (settings.uiTheme === "liquid-glass") setGlassTone(transNode, el);
     if (/^H[1-6]$/.test(el.tagName)) {
       transNode.classList.add("oit-bilingual-inline");
@@ -698,11 +698,12 @@
     const dict = i18n();
     selectionBtn = document.createElement("div");
     selectionBtn.id = "oit-selection-btn";
-    selectionBtn.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
+    selectionBtn.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
     selectionBtn.title = `${dict.langLabels[settings.sourceLang] || "Auto"} ➔ ${
       dict.langLabels[settings.targetLang] || "ZH"
     }`;
     selectionBtn.textContent = dict.badge;
+    oitAquaButton(selectionBtn);
 
     const left = Math.min(window.innerWidth - 44, Math.max(12, clientX + 10));
     const top = Math.min(window.innerHeight - 44, Math.max(12, clientY + 12));
@@ -725,9 +726,9 @@
 
     selectionPopup = document.createElement("div");
     selectionPopup.id = "oit-selection-popup";
-    selectionPopup.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
+    selectionPopup.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
 
-    const popupLeft = Math.min(window.innerWidth - 368, Math.max(12, x));
+    const popupLeft = Math.max(12, Math.min(window.innerWidth - 368, x));
     const popupTop = Math.min(window.innerHeight - 240, Math.max(12, y));
     selectionPopup.style.left = `${popupLeft}px`;
     selectionPopup.style.top = `${popupTop}px`;
@@ -758,6 +759,9 @@
     const modelEl = selectionPopup.querySelector("#oit-popup-model");
     const copyBtn = selectionPopup.querySelector("#oit-copy-btn");
     const closeBtn = selectionPopup.querySelector("#oit-close-btn");
+    closeBtn.setAttribute("aria-label", dict.close);
+    oitAquaButton(copyBtn);
+    oitAquaButton(closeBtn);
 
     closeBtn.addEventListener("click", closeSelectionPopup);
     copyBtn.addEventListener("click", () => {
@@ -822,20 +826,70 @@
     });
   }
 
-  // ==================== 4. 右侧悬浮球 ====================
+  function placeFloatingBall() {
+    const dock = settings.oitBallDock;
+    const edge = ["left", "right", "top", "bottom"].includes(dock?.edge) ? dock.edge : "right";
+    const ratio = Number.isFinite(dock?.ratio) ? Math.max(0, Math.min(1, dock.ratio)) : 0.42;
+    floatingBall.dataset.oitEdge = edge;
+    floatingBall.style.setProperty("--oit-along", `${ratio * 100}%`);
+  }
+
+  function bindFloatingBall(ball) {
+    let press = null;
+    let dragged = false;
+    ball.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      dragged = false;
+      press = { id: event.pointerId, left: event.clientX, top: event.clientY };
+      ball.setPointerCapture(event.pointerId);
+    });
+    ball.addEventListener("pointermove", event => {
+      if (event.pointerId !== press?.id) return;
+      if (!dragged && Math.hypot(event.clientX - press.left, event.clientY - press.top) < 5) return;
+      dragged = true;
+      ball.classList.add("oit-dragging");
+      ball.style.setProperty("--oit-drag-left", `${event.clientX}px`);
+      ball.style.setProperty("--oit-drag-top", `${event.clientY}px`);
+    });
+    function finish(event) {
+      if (event.pointerId !== press?.id) return;
+      press = null;
+      ball.classList.remove("oit-dragging");
+      if (!dragged) return;
+      if (event.type === "pointerup") {
+        const width = document.documentElement.clientWidth;
+        const height = document.documentElement.clientHeight;
+        const distances = { left: event.clientX, right: width - event.clientX, top: event.clientY, bottom: height - event.clientY };
+        const edge = Object.keys(distances).reduce((best, side) => distances[side] < distances[best] ? side : best);
+        const along = edge === "left" || edge === "right" ? event.clientY / height : event.clientX / width;
+        settings.oitBallDock = { edge, ratio: Math.max(0, Math.min(1, along)) };
+        chrome.storage.local.set({ oitBallDock: settings.oitBallDock });
+      }
+      placeFloatingBall();
+    }
+    ball.addEventListener("pointerup", finish);
+    ball.addEventListener("lostpointercapture", finish);
+    ball.addEventListener("pointercancel", finish);
+    ball.addEventListener("click", event => {
+      if (!dragged || event.detail === 0) togglePageTranslation();
+    });
+    ball.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) togglePageTranslation();
+    });
+  }
 
   function createFloatingBall() {
     if (floatingBall) return;
-    const dict = i18n();
     floatingBall = document.createElement("div");
     floatingBall.id = "oit-floating-ball";
-    floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
-    floatingBall.title = dict.ballTooltip;
-    floatingBall.innerHTML = `<span class="oit-ball-dot"></span><span class="oit-ball-label">${escapeHtml(dict.badge)}</span>`;
-
-    floatingBall.addEventListener("click", () => {
-      togglePageTranslation();
-    });
+    floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
+    oitAquaButton(floatingBall);
+    floatingBall.tabIndex = 0;
+    floatingBall.setAttribute("role", "button");
+    floatingBall.innerHTML = '<span class="oit-ball-label"></span>';
+    bindFloatingBall(floatingBall);
 
     document.body.appendChild(floatingBall);
     updateFloatingBallState();
@@ -845,7 +899,7 @@
     if (settings.enableFloatingBall) {
       createFloatingBall();
       if (floatingBall) {
-        floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
+        floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
         floatingBall.style.display = "flex";
       }
     } else if (floatingBall) {
@@ -856,17 +910,15 @@
   function updateFloatingBallState() {
     if (!floatingBall) return;
     const dict = i18n();
-    floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
-    floatingBall.title = dict.ballTooltip;
+    floatingBall.setAttribute("data-oit-theme", settings.uiTheme || "liquid-glass");
+    placeFloatingBall();
     const label = floatingBall.querySelector(".oit-ball-label");
     const tgtShort = dict.langLabels[settings.targetLang] || settings.targetLang;
-    if (isPageTranslated) {
-      floatingBall.classList.add("oit-active");
-      if (label) label.textContent = `${dict.activePrefix}${tgtShort}`;
-    } else {
-      floatingBall.classList.remove("oit-active");
-      if (label) label.textContent = dict.badge;
-    }
+    floatingBall.title = isPageTranslated ? `${dict.activePrefix}${tgtShort} · Alt+A` : dict.ballTooltip;
+    floatingBall.setAttribute("aria-label", floatingBall.title);
+    floatingBall.setAttribute("aria-pressed", String(isPageTranslated));
+    floatingBall.classList.toggle("oit-active", isPageTranslated);
+    label.textContent = isPageTranslated ? "↶" : dict.badge;
   }
 
   function escapeHtml(str) {

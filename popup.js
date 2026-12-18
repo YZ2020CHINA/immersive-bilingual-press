@@ -3,7 +3,6 @@
  * 核心特性：
  * 1. 一级功能图标导航 + 二级设置子菜单切换
  * 2. 四种插件界面语言实时国际化 (简体中文 zh-CN / 繁體中文 zh-TW / English en / 日本語 ja)
- * 3. 双视觉风格切换：复古报刊书籍 (retro-paper) 与 液态玻璃 (liquid-glass)
  * 4. 双翻译引擎切换：本地大模型 (Ollama / OpenAI 兼容服务) 与 Google 在线翻译
  */
 
@@ -61,6 +60,7 @@ const UI_I18N = {
     btnThemeLiquid: "🫧 液态玻璃",
     themeNameRetro: "复古书报",
     themeNameLiquid: "液态玻璃",
+    themeNameAmber: "末日琥珀",
     themeDescHint: "切换后，插件主界面图标、网页双语段落块、划词气泡及悬浮球将同步切换为对应风格。",
     labelUiLang: "插件界面语言 (UI Language)",
     panelTitleControls: "交互与快捷开关",
@@ -68,12 +68,12 @@ const UI_I18N = {
     swDescSelection: "选中网页任意词句浮现“译”按钮，点击弹出可拖拽翻译卡片",
     swTitleAltHover: "⌨️ Alt 悬停段落翻译",
     swDescAltHover: "鼠标指针悬停在段落上按一下 Alt 键，即刻单独翻译或还原该段",
-    swTitleBall: "🔖 页面右侧悬浮球",
-    swDescBall: "在网页右侧边缘常驻“译”书签/胶囊，随时一键切换整页双语",
+    swTitleBall: "🔖 页面悬浮球",
+    swDescBall: "悬停展开，点击翻译或还原整页。拖动可吸附到任意边缘，松手后记住位置。",
     panelTitleGuide: "使用指南与关于",
     guideSectionTitle: "📖 核心功能使用说明",
     guideListHtml: `
-      <li><b>整页双语对照</b>：点击主菜单大按钮、右侧悬浮球或按快捷键 <code>Alt + A</code> 开启；再次点击粉红色「还原网页原文」按钮即可一键恢复。</li>
+      <li><b>整页双语对照</b>：点击主菜单大按钮、悬浮球或按快捷键 <code>Alt + A</code> 开启；再次点击「还原网页原文」按钮即可一键恢复。</li>
       <li><b>鼠标划词翻译</b>：用鼠标选中任意外文或中文词句，点击旁侧弹出的「译」图标查看实时流式译文。</li>
       <li><b>Alt 悬停单段快译</b>：将鼠标指向任意段落并按一下 <code>Alt</code> 键，即可单独翻译或还原该段落。</li>
       <li><b>双引擎与本地多模型</b>：在「语种与引擎」中可自由切换<b>本地大模型</b>（支持手动输入添加任意 Ollama / OpenAI 兼容模型）或免配置的 <b>Google 在线翻译</b>。</li>
@@ -151,6 +151,7 @@ const UI_I18N = {
     btnThemeLiquid: "🫧 液態玻璃",
     themeNameRetro: "復古書報",
     themeNameLiquid: "液態玻璃",
+    themeNameAmber: "末日琥珀",
     themeDescHint: "切換後，外掛主介面圖示、網頁雙語段落塊、劃詞氣泡及懸浮球將同步切換為對應風格。",
     labelUiLang: "外掛介面語言 (UI Language)",
     panelTitleControls: "互動與快捷開關",
@@ -158,12 +159,12 @@ const UI_I18N = {
     swDescSelection: "選取網頁任意詞句浮現「譯」按鈕，點擊彈出可拖曳翻譯卡片",
     swTitleAltHover: "⌨️ Alt 懸停段落翻譯",
     swDescAltHover: "滑鼠游標懸停在段落上按一下 Alt 鍵，即刻單獨翻譯或還原該段",
-    swTitleBall: "🔖 頁面右側懸浮球",
-    swDescBall: "在網頁右側邊緣常駐「譯」書籤/膠囊，隨時一鍵切換整頁雙語",
+    swTitleBall: "🔖 頁面懸浮球",
+    swDescBall: "移入展開，點擊翻譯或還原整頁。拖曳至任一邊緣即可吸附並記住位置。",
     panelTitleGuide: "使用指南與關於",
     guideSectionTitle: "📖 核心功能使用說明",
     guideListHtml: `
-      <li><b>整頁雙語對照</b>：點擊主選單大按鈕、右側懸浮球或按快捷鍵 <code>Alt + A</code> 開啟；再次點擊粉紅色「還原網頁原文」按鈕即可一鍵恢復。</li>
+      <li><b>整頁雙語對照</b>：點擊主選單大按鈕、懸浮球或按快捷鍵 <code>Alt + A</code> 開啟；再次點擊「還原網頁原文」按鈕即可一鍵恢復。</li>
       <li><b>滑鼠劃詞翻譯</b>：用滑鼠選取任意外文或中文詞句，點擊旁側彈出的「譯」圖示查看即時串流譯文。</li>
       <li><b>Alt 懸停單段快譯</b>：將滑鼠指向任意段落並按一下 <code>Alt</code> 鍵，即可單獨翻譯或還原該段落。</li>
       <li><b>雙引擎與本地多模型</b>：在「語種與引擎」中可自由切換<b>本地大模型</b>（支援手動輸入新增任意 Ollama / OpenAI 相容模型）或免設定的 <b>Google 線上翻譯</b>。</li>
@@ -241,6 +242,7 @@ const UI_I18N = {
     btnThemeLiquid: "🫧 Liquid Glass",
     themeNameRetro: "Vintage Press",
     themeNameLiquid: "Liquid Glass",
+    themeNameAmber: "Wasteland Amber",
     themeDescHint: "Switching style updates menu icons, webpage bilingual blocks, popups, and the floating button in real time.",
     labelUiLang: "Extension UI Language",
     panelTitleControls: "Interaction & Shortcuts",
@@ -248,12 +250,12 @@ const UI_I18N = {
     swDescSelection: "Select any text on webpage to show quick translate button & draggable card",
     swTitleAltHover: "⌨️ Alt + Hover Paragraph",
     swDescAltHover: "Hover over a paragraph and press Alt to translate or restore it individually",
-    swTitleBall: "🔖 Floating Side Button",
-    swDescBall: "Pin a quick toggle badge on the right edge of webpages",
+    swTitleBall: "🔖 Floating Button",
+    swDescBall: "Hover to reveal, click to translate or restore the page. Drag to any edge to save its position.",
     panelTitleGuide: "User Guide & About",
     guideSectionTitle: "📖 Feature Guide",
     guideListHtml: `
-      <li><b>Full-Page Bilingual</b>: Click the main button, side floating badge, or press <code>Alt + A</code>. Click the pink "Restore Original Page" button to revert anytime.</li>
+      <li><b>Full-Page Bilingual</b>: Click the main button, side floating badge, or press <code>Alt + A</code>. Click "Restore Original Page" to revert anytime.</li>
       <li><b>Selection Popup</b>: Highlight any phrase and click the pop-up badge for streaming translation.</li>
       <li><b>Alt Hover Translate</b>: Point at any paragraph and press <code>Alt</code> to toggle translation for that block.</li>
       <li><b>Dual Engines & Custom Models</b>: Switch between <b>Local LLM</b> (add any Ollama / OpenAI-compatible model) and <b>Google Translate</b> in "Languages & Engine".</li>
@@ -331,6 +333,7 @@ const UI_I18N = {
     btnThemeLiquid: "🫧 リキッドガラス",
     themeNameRetro: "レトロ書報",
     themeNameLiquid: "リキッドガラス",
+    themeNameAmber: "終末の琥珀",
     themeDescHint: "テーマを切り替えると、メニューアイコン、ページ内の対訳ブロック、ポップアップが同期して変化します。",
     labelUiLang: "拡張機能の表示言語 (UI Language)",
     panelTitleControls: "インタラクション設定",
@@ -338,12 +341,12 @@ const UI_I18N = {
     swDescSelection: "文字を選択すると「訳」アイコンが表示され、ポップアップで対訳を表示",
     swTitleAltHover: "⌨️ Alt ホバー段落翻訳",
     swDescAltHover: "段落にカーソルを合わせて Alt キーを押すと、その段落だけを翻訳/復元",
-    swTitleBall: "🔖 画面右端のフローティング球",
-    swDescBall: "画面右端に「訳」バッジを表示し、ワンクリックでページ対訳を切替",
+    swTitleBall: "🔖 フローティングボタン",
+    swDescBall: "ホバーで表示、クリックで対訳を切り替えます。画面の四辺にドラッグすると位置が保存されます。",
     panelTitleGuide: "使い方ガイドと開発者情報",
     guideSectionTitle: "📖 主な機能の使い方",
     guideListHtml: `
-      <li><b>ページ全体の対訳</b>：メインボタン、右端バッジ、または <code>Alt + A</code> で開始。ピンク色の「元のページに戻す」ボタンでいつでも復元できます。</li>
+      <li><b>ページ全体の対訳</b>：メインボタン、フローティングボタン、または <code>Alt + A</code> で開始。「元のページに戻す」ボタンでいつでも復元できます。</li>
       <li><b>選択テキスト翻訳</b>：ページ上の語句をドラッグ選択し、「訳」ボタンを押すとストリーミング翻訳カードが表示されます。</li>
       <li><b>Alt ホバー段落翻訳</b>：段落にマウスを乗せて <code>Alt</code> キーを押すと、段落単位で素早く翻訳・復元できます。</li>
       <li><b>デュアルエンジン対応</b>：「言語とエンジン」から<b>ローカル LLM</b>（任意の Ollama モデル追加対応）と <b>Google 翻訳</b>を自在に切り替えられます。</li>
@@ -419,11 +422,11 @@ let currentConfig = {
   customModels: [],
   sourceLang: "auto",
   targetLang: "zh-CN",
-  uiTheme: "retro-paper",
+  uiTheme: "liquid-glass",
   uiLang: "zh-CN",
   enableSelection: true,
-  enableAltHover: true,
-  enableFloatingBall: true
+  enableAltHover: false,
+  enableFloatingBall: false
 };
 
 function t() {
@@ -466,7 +469,7 @@ async function initPopup() {
   const cfg = await chrome.storage.local.get(Object.keys(currentConfig));
   currentConfig = { ...currentConfig, ...cfg };
 
-  applyThemeUI(currentConfig.uiTheme || "retro-paper");
+  applyThemeUI(currentConfig.uiTheme || "liquid-glass");
   applyUiLanguage(currentConfig.uiLang || "zh-CN");
 
   sourceLangSelect.value = currentConfig.sourceLang || "auto";
@@ -479,8 +482,8 @@ async function initPopup() {
   hostDisplay.textContent = hostVal;
 
   swSelection.checked = currentConfig.enableSelection !== false;
-  swAltHover.checked = currentConfig.enableAltHover !== false;
-  swFloatingBall.checked = currentConfig.enableFloatingBall !== false;
+  swAltHover.checked = currentConfig.enableAltHover === true;
+  swFloatingBall.checked = currentConfig.enableFloatingBall === true;
 
   updateMainViewSummaries();
 
@@ -575,6 +578,7 @@ function applyUiLanguage(langCode) {
   document.getElementById("tag-ui-theme").textContent = dict.tagUiTheme;
   document.getElementById("btn-theme-retro").textContent = dict.btnThemeRetro;
   document.getElementById("btn-theme-liquid").textContent = dict.btnThemeLiquid;
+  document.getElementById("btn-theme-amber").textContent = `⚙ ${dict.themeNameAmber}`;
   document.getElementById("theme-desc-hint").textContent = dict.themeDescHint;
   document.getElementById("label-ui-lang").textContent = dict.labelUiLang;
 
@@ -604,7 +608,9 @@ function applyThemeUI(theme) {
   document.body.setAttribute("data-theme", theme);
   const buttons = themeSwitcher.querySelectorAll(".seg-btn");
   buttons.forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.themeVal === theme);
+    const selected = btn.dataset.themeVal === theme;
+    btn.classList.toggle("active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
   });
   updateMainViewSummaries();
 }
@@ -644,8 +650,11 @@ function updateMainViewSummaries() {
     navSubTranslate.textContent = `${srcName} ➔ ${tgtName}`;
   }
 
-  const themeName =
-    currentConfig.uiTheme === "liquid-glass" ? dict.themeNameLiquid : dict.themeNameRetro;
+  const themeName = {
+    "liquid-glass": dict.themeNameLiquid,
+    "retro-paper": dict.themeNameRetro,
+    "wasteland-amber": dict.themeNameAmber
+  }[currentConfig.uiTheme] || dict.themeNameLiquid;
   const navSubAppearance = document.getElementById("nav-sub-appearance");
   if (navSubAppearance) {
     navSubAppearance.textContent = `${themeName} · ${dict.uiLangShort}`;
@@ -748,7 +757,6 @@ function renderModelOptions(models, selectedModel) {
 
 // ==================== 4. 事件绑定 ====================
 
-// 4.1 主题切换（复古报刊书籍 vs 液态玻璃）
 themeSwitcher.addEventListener("click", async e => {
   const btn = e.target.closest(".seg-btn");
   if (!btn) return;

@@ -1,0 +1,125 @@
+:is(.oit-bilingual-block, #oit-selection-popup)[data-oit-theme="wasteland-amber"] {
+  isolation: isolate;
+  box-sizing: border-box;
+  background: #533014 !important;
+  color: #ffedc6 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif !important;
+  text-shadow: 0 1px 2px #301500 !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px #2d190d, 0 4px 8px #1e100652 !important;
+  transition: none !important;
+}
+
+.oit-bilingual-block[data-oit-theme="wasteland-amber"],
+#oit-selection-popup[data-oit-theme="wasteland-amber"] .oit-popup-body {
+  position: relative;
+  padding: 14px 20px !important;
+  line-height: 1.72 !important;
+  letter-spacing: normal !important;
+  overflow-wrap: anywhere;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    border-image: url('chrome-extension://__MSG_@@extension_id__/amber/plate.webp') 48 fill / 19px;
+    clip-path: inset(0 round 10px);
+  }
+  &.oit-loading-hint { color: #ffe0a3 !important; }
+  &.oit-error-text { color: #ffd2bb !important; }
+  &.oit-streaming-cursor::after { color: #ffcb6b; }
+}
+
+html[data-oit-theme="wasteland-amber"] .oit-hover-target { outline: 2px solid #b57224 !important; }
+
+:is(#oit-selection-btn, #oit-floating-ball, #oit-selection-popup)[data-oit-theme="wasteland-amber"] {
+  --oit-lens: url('chrome-extension://__MSG_@@extension_id__/amber/lens.webp');
+  --oit-circuit: url('chrome-extension://__MSG_@@extension_id__/amber/circuit.webp');
+  --oit-edge: inset 0 1px 1px #ffeabf, inset 0 -1px 1px #76501c;
+}
+
+:is(#oit-selection-btn, #oit-floating-ball)[data-oit-theme="wasteland-amber"],
+#oit-selection-popup[data-oit-theme="wasteland-amber"] .oit-icon-btn {
+  background: #783407 var(--oit-lens) center / 100% 100% no-repeat;
+  color: #fff2d0;
+  -webkit-text-fill-color: currentColor;
+  border: 1px solid #412207;
+  border-radius: 50%;
+  text-shadow: 0 1px 2px #260d01, 0 0 4px #4c1903;
+  font: 700 16px/1 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+
+#oit-selection-btn[data-oit-theme="wasteland-amber"] { width: 38px; height: 38px; }
+#oit-floating-ball[data-oit-theme="wasteland-amber"].oit-active {
+  background-color: #ae4025;
+  background-blend-mode: luminosity;
+}
+
+#oit-selection-popup[data-oit-theme="wasteland-amber"] {
+  outline: none;
+  animation: none;
+  text-align: left;
+  & .oit-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 11px 14px;
+    cursor: move;
+    user-select: none;
+    color: #301a0a;
+    text-shadow: 0 1px #ffe4a293;
+    position: relative;
+    isolation: isolate;
+    background: #ddba81;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-image: url('chrome-extension://__MSG_@@extension_id__/amber/header.webp') 42 fill / 15px;
+    }
+    box-shadow: 0 2px 3px #1b0e0580;
+    border-bottom: 1px solid #48260c;
+  }
+  & .oit-popup-title { min-width: 0; overflow-wrap: anywhere; gap: 4px; }
+  & .oit-popup-brand { font-weight: 700; }
+  & :is(.oit-lang-pill,.oit-model-pill) {
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border: 1px solid #865d34;
+    border-radius: 12px;
+    background: #f4ddaf;
+  }
+  & .oit-model-pill { background: #522c11; color: #ffedc6; text-shadow: none; }
+  & .oit-icon-btn {
+    padding: 0;
+    margin: 0;
+    width: 29px;
+    height: 29px;
+    min-width: 0;
+    font-size: 14px;
+    appearance: none;
+  }
+  & #oit-copy-btn {
+    width: auto;
+    padding: 0 11px;
+    font-size: 12px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse,#512007b8, transparent 76%), #843809 var(--oit-circuit) center / 100% 100%;
+  }
+  & #oit-close-btn { background-color: #a6361e; background-blend-mode: luminosity; }
+  & .oit-popup-body {
+    position: static;
+    padding: 16px 20px !important;
+    font-size: 14px;
+    white-space: pre-wrap;
+    max-height: 260px;
+    overflow-y: auto;
+    scrollbar-color: #d7b073 #49230d;
+  }
+}

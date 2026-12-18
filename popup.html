@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>沉浸式双语译林</title>
   <link rel="stylesheet" href="popup.css" />
+  <link rel="stylesheet" href="aqua.css" />
+  <link rel="stylesheet" href="amber/keys.css" />
+  <link rel="stylesheet" href="amber/popup.css" />
 </head>
-<body data-theme="retro-paper">
+<body data-theme="liquid-glass">
   <!-- 液态玻璃专属流光背景球（仅在 liquid-glass 主题下显现） -->
   <div class="liquid-ambient" aria-hidden="true">
     <span class="orb orb-1"></span>
@@ -37,7 +40,6 @@
          一级主视图 (Level-1 Main View)：核心触发按钮 + 4 个风格化功能图标入口
          ==================================================================== -->
     <main id="main-view" class="view-panel">
-      <!-- 一键整页双语翻译 / 还原网页原文（激活态为随主题调校饱和度的粉红色） -->
       <button id="toggle-page-btn" class="primary-btn">
         <span class="btn-icon-wrap" aria-hidden="true">
           <!-- 复古报刊风格按钮图标 (开卷/印章) -->
@@ -60,7 +62,7 @@
       <!-- 一级页面只展示 4 个功能模块 UI 图标入口（所有详细设置均收納在二级菜单中） -->
       <div class="nav-grid-header">
         <span id="nav-section-label">功能与设置中心</span>
-        <span id="current-summary-pill" class="summary-chip">复古书报 · 本地模型</span>
+        <span id="current-summary-pill" class="summary-chip">液态玻璃 · 本地模型</span>
       </div>
 
       <nav class="icon-nav-grid" aria-label="功能设置导航">
@@ -103,7 +105,7 @@
             </svg>
           </div>
           <span class="nav-card-title" id="nav-title-appearance">外观与语言</span>
-          <span class="nav-card-sub" id="nav-sub-appearance">复古书报 · 简中</span>
+          <span class="nav-card-sub" id="nav-sub-appearance">液态玻璃 · 简中</span>
         </button>
 
         <!-- 入口 3：交互偏好开关 (Interaction & Shortcuts) -->
@@ -297,12 +299,13 @@
           <span class="section-tag" id="tag-ui-theme">网页与弹窗同步生效</span>
         </div>
         <div class="segmented-control" id="theme-switcher">
-          <button type="button" class="seg-btn active" data-theme-val="retro-paper" id="btn-theme-retro">
+          <button type="button" class="seg-btn" data-theme-val="retro-paper" id="btn-theme-retro">
             📜 复古报刊书籍
           </button>
-          <button type="button" class="seg-btn" data-theme-val="liquid-glass" id="btn-theme-liquid">
+          <button type="button" class="seg-btn active" data-theme-val="liquid-glass" id="btn-theme-liquid">
             🫧 液态玻璃
           </button>
+          <button type="button" class="seg-btn" data-theme-val="wasteland-amber" id="btn-theme-amber">⚙ 末日琥珀</button>
         </div>
         <p class="hint-text" id="theme-desc-hint">
           切换后，插件主界面图标、网页双语段落块、划词气泡及悬浮球将同步切换为对应风格。
@@ -341,7 +344,7 @@
             <div class="switch-title" id="sw-title-selection">🖋️ 鼠标划词翻译</div>
             <div class="switch-desc" id="sw-desc-selection">选中网页任意词句浮现“译”按钮，点击弹出可拖拽翻译卡片</div>
           </div>
-          <input type="checkbox" id="sw-selection" checked />
+          <input type="checkbox" id="sw-selection" aria-labelledby="sw-title-selection" checked />
         </div>
 
         <div class="switch-row">
@@ -349,15 +352,15 @@
             <div class="switch-title" id="sw-title-althover">⌨️ Alt 悬停段落翻译</div>
             <div class="switch-desc" id="sw-desc-althover">鼠标指针悬停在段落上按一下 Alt 键，即刻单独翻译或还原该段</div>
           </div>
-          <input type="checkbox" id="sw-alt-hover" checked />
+          <input type="checkbox" id="sw-alt-hover" aria-labelledby="sw-title-althover" />
         </div>
 
         <div class="switch-row">
           <div>
-            <div class="switch-title" id="sw-title-ball">🔖 页面右侧悬浮球</div>
-            <div class="switch-desc" id="sw-desc-ball">在网页右侧边缘常驻“译”书签/胶囊，随时一键切换整页双语</div>
+            <div class="switch-title" id="sw-title-ball">🔖 页面悬浮球</div>
+            <div class="switch-desc" id="sw-desc-ball">悬停展开，点击翻译或还原整页。拖动可吸附到任意边缘，松手后记住位置。</div>
           </div>
-          <input type="checkbox" id="sw-floating-ball" checked />
+          <input type="checkbox" id="sw-floating-ball" aria-labelledby="sw-title-ball" />
         </div>
       </div>
     </section>
@@ -381,7 +384,7 @@
           <span class="version-badge-inline"></span>
         </div>
         <ul class="guide-list" id="guide-list-content">
-          <li><b>整页双语对照</b>：点击主菜单大按钮、右侧悬浮球或按快捷键 <code>Alt + A</code> 开启；再次点击粉红色「还原网页原文」按钮即可一键恢复。</li>
+          <li><b>整页双语对照</b>：点击主菜单大按钮、悬浮球或按快捷键 <code>Alt + A</code> 开启；再次点击「还原网页原文」按钮即可一键恢复。</li>
           <li><b>鼠标划词翻译</b>：用鼠标选中任意外文或中文词句，点击旁侧弹出的「译」图标查看实时流式译文。</li>
           <li><b>Alt 悬停单段快译</b>：将鼠标指向任意段落并按一下 <code>Alt</code> 键，即可单独翻译或还原该段落。</li>
           <li><b>双引擎与本地多模型</b>：在「语种与引擎」中可自由切换<b>本地大模型</b>（支持手动输入添加任意 Ollama / OpenAI 兼容模型）或免配置的 <b>Google 在线翻译</b>。</li>
@@ -419,6 +422,7 @@
     </section>
   </div>
 
+  <script src="aqua.js" data-oit-popup></script>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -16,11 +16,11 @@ const DEFAULT_SETTINGS = {
   customModels: [],
   sourceLang: "auto",
   targetLang: "zh-CN",
-  uiTheme: "retro-paper", // "retro-paper" | "liquid-glass"
+  uiTheme: "liquid-glass",
   uiLang: "zh-CN", // "zh-CN" | "zh-TW" | "en" | "ja"
   enableSelection: true,
-  enableAltHover: true,
-  enableFloatingBall: true
+  enableAltHover: false,
+  enableFloatingBall: false
 };
 
 // 支持的语言元数据表

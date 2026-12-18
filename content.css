@@ -1,8 +1,5 @@
 /**
  * Ollama & Google 沉浸式翻译 - 网页注入样式 (双语段落、划词气泡、Alt 悬停高亮、右侧悬浮球)
- * 内置两套精心调校的视觉主题：
- * 1. [data-oit-theme="retro-paper"] 复古报纸书籍风格（默认：米黄纸质纹理、衬线印刷字体、古典双线报刊边框与藏书票质感）
- * 2. [data-oit-theme="liquid-glass"] 液态玻璃风格（高透磨砂 backdrop-filter、高光折射边缘、流体渐变光晕与灵动胶囊交互）
  */
 
 /* ==================== 1. 段落双语对照译文块 ==================== */
@@ -464,19 +461,34 @@ html[data-oit-theme="liquid-glass"] .oit-hover-target {
     inset 0 1px 1px rgba(255, 255, 255, 0.85);
 }
 
-.oit-ball-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #9c8468;
-}
-
-#oit-floating-ball.oit-active .oit-ball-dot {
-  background: #ffe4e6;
-  box-shadow: 0 0 6px #ffe4e6;
-}
-
-#oit-floating-ball[data-oit-theme="liquid-glass"].oit-active .oit-ball-dot {
-  background: #ffffff;
-  box-shadow: 0 0 8px #ffffff;
+#oit-floating-ball[data-oit-edge] {
+  --oit-offset: clamp(0px, calc(var(--oit-along) - 20px), 100% - 40px);
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  padding: 0 !important;
+  margin: 0;
+  border-radius: 50% !important;
+  border-right: 1px solid #73522c;
+  touch-action: none !important;
+  line-height: 1;
+  transition: transform .15s ease-out, box-shadow .09s linear !important;
+  &[data-oit-edge="right"] { inset: var(--oit-offset) 0 auto auto; --oit-rest: translateX(29px); }
+  &[data-oit-edge="left"] { inset: var(--oit-offset) auto auto 0; --oit-rest: translateX(-29px); }
+  &[data-oit-edge="top"] { inset: 0 auto auto var(--oit-offset); --oit-rest: translateY(-29px); }
+  &[data-oit-edge="bottom"] { inset: auto auto 0 var(--oit-offset); --oit-rest: translateY(29px); }
+  & .oit-ball-label { pointer-events: none; }
+  &.oit-active .oit-ball-label { font: 700 21px/1 'Segoe UI', sans-serif; }
+  &:not(:hover, :focus-visible, :active, .oit-dragging) {
+    transform: var(--oit-rest) !important;
+    & .oit-ball-label { visibility: hidden; }
+  }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+  &.oit-dragging {
+    inset: clamp(0px, var(--oit-drag-top) - 20px, 100% - 40px) auto auto clamp(0px, var(--oit-drag-left) - 20px, 100% - 40px);
+    cursor: grabbing;
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) { transition: none !important; }
 }

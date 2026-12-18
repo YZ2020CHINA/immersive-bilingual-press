@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Ollama & Google 沉浸式双语网页翻译 (复古书报 / 液态玻璃双主题)",
-  "version": "2.0.1",
-  "description": "支持多语种互译、本地任意 Ollama/OpenAI 兼容大模型与在线 Google 翻译自由切换，内置复古报纸书籍排版与苹果 Liquid Glass 液态玻璃双 UI 主题。",
+  "name": "Ollama & Google 沉浸式双语网页翻译 (复古书报 / 液态玻璃 / 末日琥珀)",
+  "version": "2.1.0",
+  "description": "支持多语种互译、本地 Ollama/OpenAI 兼容大模型与在线 Google 翻译自由切换，内置复古报刊书籍、液态玻璃与末日琥珀三套视觉主题。",
   "permissions": [
     "storage",
     "activeTab",
@@ -42,15 +42,25 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "web_accessible_resources": [
+    {
+      "resources": ["amber/plate.webp", "amber/header.webp", "amber/lens.webp", "amber/circuit.webp"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "content_scripts": [
     {
       "matches": [
         "<all_urls>"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "aqua.css",
+        "amber/keys.css",
+        "amber/page.css"
       ],
       "js": [
+        "aqua.js",
         "content.js"
       ],
       "run_at": "document_idle"

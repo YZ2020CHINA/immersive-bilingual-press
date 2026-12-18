@@ -1,0 +1,26 @@
+:is(
+  body.oit-aqua-popup[data-theme="wasteland-amber"] .container :is(button, input[type="checkbox"], .social-link),
+  #oit-selection-btn[data-oit-theme="wasteland-amber"],
+  #oit-floating-ball[data-oit-theme="wasteland-amber"],
+  #oit-selection-popup[data-oit-theme="wasteland-amber"] .oit-icon-btn
+) {
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: none;
+  box-shadow: var(--oit-edge, inset 0 1px 1px #ffefc0ab), 0 var(--oit-travel, 2px) #392318, 0 4px 5px #1f0e0799;
+  transition: translate 70ms steps(3, end), box-shadow 65ms linear, filter 70ms linear;
+
+  &:hover:not(:disabled) { filter: brightness(1.12); }
+  &:focus-visible { outline: 2px solid #fff0b6; outline-offset: 2px; }
+  &:active:not(:disabled) {
+    translate: 0 var(--oit-travel, 2px);
+    filter: brightness(.91);
+    box-shadow: inset 0 2px 4px #230e01a8, 0 1px #261209, 0 1px 2px #1f0e0780;
+    transition-duration: 35ms;
+  }
+  &:disabled { cursor: not-allowed; filter: saturate(.25) brightness(.83); }
+  @media (prefers-reduced-motion: reduce) {
+    &, &:active:not(:disabled) { transition: none; translate: none; }
+  }
+}

@@ -1,0 +1,220 @@
+:where(
+  body.oit-aqua-popup[data-theme="liquid-glass"] .container button,
+  #oit-selection-btn[data-oit-theme="liquid-glass"],
+  #oit-floating-ball[data-oit-theme="liquid-glass"],
+  #oit-selection-popup[data-oit-theme="liquid-glass"] .oit-icon-btn
+) {
+  --oit-hue: 79 121 204;
+  --oit-wash: linear-gradient(155deg, #ffffff94, #f3faff60 52%, #c9e2ff61);
+  --oit-ink: #183557;
+  --oit-flare: .30;
+  --oit-rim: 4px;
+  --oit-lift: 0 3px 7px -3px rgb(var(--oit-hue) / .38), 0 1px 2px #182e5024;
+  --oit-bevel: inset 0 1px 1px #fffffff5, inset 0 var(--oit-rim) var(--oit-rim) -2px rgb(var(--oit-hue) / .28),
+    inset 0 -2px 3px #ffffffbd, inset 1px 0 1px #ffffff8f, inset -1px 0 2px #ffffff78;
+  --oit-push: 1.025 .91;
+  --oit-shape: 999px;
+}
+
+:is(
+  body.oit-aqua-popup[data-theme="liquid-glass"] .container button,
+  #oit-selection-btn[data-oit-theme="liquid-glass"],
+  #oit-floating-ball[data-oit-theme="liquid-glass"],
+  #oit-selection-popup[data-oit-theme="liquid-glass"] :is(#oit-copy-btn, #oit-close-btn)
+) {
+  box-sizing: border-box;
+  isolation: isolate;
+  appearance: none;
+  min-width: 0;
+  border: 1px solid #ffffffb3;
+  border-radius: var(--oit-shape);
+  background:
+    radial-gradient(ellipse 40% 8% at 30% 1%, #fff, transparent),
+    radial-gradient(ellipse 30% 7% at 72% 99%, #ffffffed, transparent),
+    var(--oit-wash);
+  color: var(--oit-ink);
+  box-shadow: var(--oit-bevel), var(--oit-lift);
+  backdrop-filter: var(--oit-filter, blur(9px) saturate(155%));
+  transform: none;
+  transition: scale .33s cubic-bezier(.2,1.8,.35,1), translate .26s ease-out, box-shadow .18s ease,
+    backdrop-filter .28s ease, opacity .22s ease;
+  touch-action: manipulation;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  &::before {
+    inset: 0;
+    background: radial-gradient(ellipse 64% 109% at var(--oit-light-x, 27%) var(--oit-light-y, 9%),
+      rgb(255 255 255 / var(--oit-flare)), transparent 82%);
+    background-color: var(--oit-fog, transparent);
+    opacity: .48;
+    transition: opacity .15s ease, background-color .28s ease;
+  }
+  &::after {
+    inset: -1px;
+    padding: 1px;
+    background: linear-gradient(145deg, white 9%, #ffffff1f 34%, rgb(var(--oit-hue) / .25) 61%, white 89%);
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+  }
+  &:hover:not(:disabled) {
+    translate: 0 -1px;
+    scale: 1.012 1.025;
+    box-shadow: var(--oit-bevel), 0 6px 13px -4px rgb(var(--oit-hue) / .46), 0 1px 3px #132a4926;
+  }
+  &:hover::before, &:active::before { opacity: 1; }
+  &:active:not(:disabled) {
+    translate: 0 1px;
+    scale: var(--oit-push);
+    box-shadow: var(--oit-bevel), inset 0 3px 6px rgb(var(--oit-hue) / .24), 0 1px 3px #182e5026;
+    transition-duration: .065s;
+    transition-timing-function: ease-out;
+  }
+  &:focus-visible { outline: 2px solid #164aab; outline-offset: 2px; }
+  &:disabled { opacity: .68; cursor: not-allowed; filter: saturate(.5); }
+}
+
+body.oit-aqua-popup[data-theme="liquid-glass"] .container button {
+  position: relative;
+  font-family: inherit;
+  &.primary-btn {
+    --oit-ink: #101c46;
+    --oit-hue: 76 85 179;
+    --oit-wash: linear-gradient(180deg, #ffffff5c, #ffffff05 45%, #6050ae12 76%, #f2e8ff54),
+      linear-gradient(108deg, #339fffc4 0%, #649fffab 29%, #af94ff99 54%, #ff89cdab 79%, #ff67b7b0 100%);
+    --oit-bevel: inset 0 1px 1px #fff, inset 0 6px 5px -3px #ffffffaa,
+      inset 0 -2px 2px #ffffffee, inset 0 -7px 7px -3px #52339161,
+      inset 4px 0 5px -2px #dafbffdb, inset -4px 0 5px -2px #ffedf9e0;
+    --oit-lift: 0 3px 2px -1px #51488d55, -5px 10px 18px -7px #2574e665, 7px 9px 18px -7px #e257ab59;
+    --oit-push: 1.014 .91;
+    min-height: 54px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px #ffffff87;
+    &.active {
+      --oit-ink: #570d38;
+      --oit-wash: linear-gradient(180deg, #ffffff55, #ffffff03 52%, #ae37651a 80%, #fff3f947),
+        linear-gradient(110deg, #ff74b6c9, #ff91c3b0 50%, #d794ed98 80%, #84b1ffb0);
+      --oit-hue: 161 14 67;
+    }
+    & .shortcut-tag { background: #ffffff57; border-color: #ffffffaa; color: inherit; }
+  }
+  &.nav-icon-card {
+    --oit-rim: 7px;
+    --oit-push: 1.015 .955;
+    --oit-lift: 0 7px 14px -5px #344d8a37, 0 2px 4px #12355517;
+    --oit-shape: 23px;
+    & .nav-icon-emblem {
+      border-radius: 50%;
+      box-shadow: inset 0 2px 3px #ffffffec, inset 0 -2px 4px #3a74c727, 0 4px 10px #1656b221;
+    }
+    & .nav-card-sub { color: #35455d; }
+  }
+  &.back-btn, &.swap-btn, &.text-btn, &.secondary-btn { --oit-ink: #114e99; }
+  &.text-btn { padding: 4px 9px; }
+  &.seg-btn, &.lang-chip-btn {
+    --oit-filter: blur(13px) saturate(70%);
+    --oit-wash: linear-gradient(115deg, #59bbff62, #85beff4d 31%, #bd99ff42 57%, #ff82cf5c);
+    --oit-fog: #fafbfff0;
+    --oit-flare: .16;
+    padding-inline: 5px;
+    opacity: .9;
+    text-shadow: none;
+    &::before { opacity: .86; }
+    &.active {
+      opacity: 1;
+      --oit-ink: #fff;
+      --oit-hue: 31 87 213;
+      --oit-wash: linear-gradient(135deg, #0874f4, #285fe2 46%, #514fd1);
+      --oit-flare: .09;
+      --oit-fog: transparent;
+      --oit-filter: none;
+      --oit-bevel: inset 0 2px 3px #ffffff91, inset 0 -1px 2px #a8d8ff70;
+      --oit-lift: 0 4px 10px -2px #1167ef52;
+    }
+  }
+}
+
+body.oit-aqua-popup[data-theme="liquid-glass"] .segmented-control { border-radius: 20px; }
+
+#oit-selection-btn[data-oit-theme="liquid-glass"],
+#oit-floating-ball[data-oit-theme="liquid-glass"] {
+  --oit-wash: linear-gradient(140deg, #92e2ffeb, #74bdffbd 53%, #8baffacc);
+  --oit-hue: 18 90 206;
+  --oit-ink: #051e4b;
+  --oit-lift: 0 4px 12px #003c9a43, 0 1px 3px #10285042;
+  font: 700 14px/1.2 "Segoe UI", "Microsoft YaHei", sans-serif;
+  text-shadow: 0 1px 2px #ffffff8a;
+}
+
+#oit-selection-btn[data-oit-theme="liquid-glass"] { width: 34px; height: 34px; }
+
+#oit-floating-ball[data-oit-theme="liquid-glass"] {
+  --oit-shape: 24px 0 0 24px;
+  font-size: 13px;
+  & .oit-ball-dot { background: #104794; }
+  &.oit-active { --oit-wash: linear-gradient(145deg, #ffbdd6ed, #f37da9da); --oit-ink: #52092c; --oit-hue: 160 22 82; }
+  &.oit-active .oit-ball-dot { background: #941247; }
+}
+
+#oit-selection-popup[data-oit-theme="liquid-glass"] {
+  & .oit-popup-header { gap: 6px; padding-inline: 12px; }
+  & .oit-popup-title { min-width: 0; gap: 4px; }
+  & .oit-model-pill, & .oit-lang-pill { padding-inline: 5px; }
+  & .oit-model-pill { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; box-sizing: border-box; }
+  & :is(#oit-copy-btn, #oit-close-btn).oit-icon-btn {
+    --oit-flare: .17;
+    --oit-filter: blur(1.5px) saturate(112%);
+    --oit-bevel: inset 0 1px 1px #ffffff8f, inset 0 -1px 1px rgb(var(--oit-hue) / .30),
+      inset 1px -3px 4px -2px rgb(var(--oit-hue) / .36), inset -1px 2px 3px -1px rgb(var(--oit-hue) / .15);
+    --oit-lift: 0 2px 3px -1px rgb(var(--oit-hue) / .20), 0 1px 1px #13203612;
+    --oit-wash: radial-gradient(ellipse at 49% 40%, transparent 38%, rgb(var(--oit-stain) / .06) 65%, rgb(var(--oit-stain) / .24) 96%),
+      linear-gradient(145deg, #ffffff42, rgb(var(--oit-stain) / .09) 39%, rgb(var(--oit-stain) / .16) 74%, #ffffff2e);
+    border-color: rgb(var(--oit-hue) / .24);
+    background: var(--oit-wash);
+    &::after {
+      background: linear-gradient(148deg, #fff 11%, #ffffff36 35%, rgb(var(--oit-hue) / .16) 59%, #ffffffc4 88%);
+    }
+    &:hover:not(:disabled) { box-shadow: var(--oit-bevel), 0 3px 5px -2px rgb(var(--oit-hue) / .34); }
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    height: 29px;
+    font: 650 12px/1.1 "Segoe UI", "Microsoft YaHei", sans-serif;
+    letter-spacing: normal;
+    white-space: nowrap;
+    text-shadow: 0 1px 1px #ffffff70;
+  }
+  & #oit-copy-btn {
+    --oit-stain: 12 162 98;
+    --oit-ink: #174f40;
+    --oit-hue: 25 112 78;
+    padding: 0 10px;
+  }
+  & #oit-close-btn {
+    --oit-stain: 225 52 57;
+    --oit-ink: #813341;
+    --oit-hue: 156 57 57;
+    width: 29px;
+    padding: 0;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(body.oit-aqua-popup[data-theme="liquid-glass"] .container button,
+      #oit-selection-btn[data-oit-theme="liquid-glass"], #oit-floating-ball[data-oit-theme="liquid-glass"],
+      #oit-selection-popup[data-oit-theme="liquid-glass"] .oit-icon-btn) {
+    &, &::before, & .nav-icon-emblem { transition: none !important; }
+    scale: none !important;
+    translate: none !important;
+  }
+}
