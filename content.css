@@ -1,5 +1,5 @@
 /**
- * Ollama & Google 沉浸式翻译 v2.0 - 网页注入样式 (双语段落、划词气泡、Alt 悬停高亮、右侧悬浮球)
+ * Ollama & Google 沉浸式翻译 - 网页注入样式 (双语段落、划词气泡、Alt 悬停高亮、右侧悬浮球)
  * 内置两套精心调校的视觉主题：
  * 1. [data-oit-theme="retro-paper"] 复古报纸书籍风格（默认：米黄纸质纹理、衬线印刷字体、古典双线报刊边框与藏书票质感）
  * 2. [data-oit-theme="liquid-glass"] 液态玻璃风格（高透磨砂 backdrop-filter、高光折射边缘、流体渐变光晕与灵动胶囊交互）
@@ -43,15 +43,21 @@
 
 /* 主题 B：液态玻璃风格 (Liquid Glass) */
 .oit-bilingual-block[data-oit-theme="liquid-glass"] {
+  --oit-glass-hint: #334155;
+  --oit-glass-error: #881818;
+  --oit-glass-cursor: #0056b3;
+  transition-property: border-color, box-shadow !important;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.66) 0%,
-    rgba(240, 247, 255, 0.48) 55%,
-    rgba(230, 242, 255, 0.58) 100%
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(240, 247, 255, 0.76) 55%,
+    rgba(230, 242, 255, 0.82) 100%
   ) !important;
   backdrop-filter: blur(20px) saturate(190%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-  color: inherit !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
   border: 1px solid rgba(255, 255, 255, 0.72) !important;
   border-left: 3.5px solid rgba(0, 122, 255, 0.85) !important;
   border-radius: 14px !important;
@@ -61,6 +67,25 @@
     inset 0 -1px 1px rgba(255, 255, 255, 0.35) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif !important;
   letter-spacing: 0.005em !important;
+}
+
+.oit-bilingual-block[data-oit-theme="liquid-glass"][data-oit-glass-tone="dark"] {
+  --oit-glass-hint: #cbd5e1;
+  --oit-glass-error: #ffb4b4;
+  --oit-glass-cursor: #80c4ff;
+  background: linear-gradient(
+    135deg,
+    rgba(41, 52, 69, 0.86) 0%,
+    rgba(20, 28, 41, 0.82) 55%,
+    rgba(26, 40, 58, 0.86) 100%
+  ) !important;
+  color: #f5f8ff !important;
+  border-color: rgba(200, 222, 255, 0.22) !important;
+  border-left-color: #60afff !important;
+  box-shadow:
+    0 8px 24px -4px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.13),
+    inset 0 -1px 1px rgba(155, 202, 255, 0.06) !important;
 }
 
 /* 针对标题或内联元素的紧凑双语块 */
@@ -81,7 +106,10 @@
   font-size: 0.88em;
 }
 
-.oit-bilingual-block[data-oit-theme="liquid-glass"].oit-streaming-cursor::after,
+.oit-bilingual-block[data-oit-theme="liquid-glass"].oit-streaming-cursor::after {
+  color: var(--oit-glass-cursor);
+}
+
 #oit-selection-popup[data-oit-theme="liquid-glass"] .oit-streaming-cursor::after {
   color: #007aff;
 }
@@ -99,7 +127,11 @@
 }
 
 .oit-bilingual-block[data-oit-theme="liquid-glass"].oit-loading-hint {
-  color: #475569 !important;
+  color: var(--oit-glass-hint) !important;
+}
+
+.oit-bilingual-block[data-oit-theme="liquid-glass"].oit-error-text {
+  color: var(--oit-glass-error) !important;
 }
 
 .oit-error-text {

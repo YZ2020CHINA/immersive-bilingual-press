@@ -1,5 +1,5 @@
 /**
- * Ollama & Google 沉浸式翻译 v2.0 - 网页端核心交互脚本 (Content Script)
+ * Ollama & Google 沉浸式翻译 - 网页端核心交互脚本 (Content Script)
  * 支持：
  * 1. 多语种智能识别与过滤（彻底修复中文网页翻日语/英语等被跳过不翻译的问题，以及日文汉字被误判为中文的问题）
  * 2. 双翻译引擎联动（本地 Ollama / 自定义模型 + Google 在线翻译）
@@ -225,7 +225,26 @@
     );
     nodes.forEach(node => {
       node.setAttribute("data-oit-theme", theme);
+      if (theme === "liquid-glass" && node.classList.contains("oit-bilingual-block")) {
+        setGlassTone(node, node.parentElement);
+      }
     });
+  }
+
+  function setGlassTone(block, source) {
+    const brightness = ([red, green, blue]) => 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    for (let element = source; element; element = element.parentElement) {
+      const style = getComputedStyle(element);
+      const background = style.backgroundColor;
+      if (style.backgroundImage !== "none" || !background.startsWith("rgb")) break;
+      const channels = background.match(/[\d.]+/g).map(Number);
+      if (channels[3] < 0.5) continue;
+      block.dataset.oitGlassTone = brightness(channels) < 128 ? "dark" : "light";
+      return;
+    }
+    const text = getComputedStyle(source).color;
+    const lightText = text.startsWith("rgb") && brightness(text.match(/[\d.]+/g).map(Number)) >= 140;
+    block.dataset.oitGlassTone = lightText ? "dark" : "light";
   }
 
   function getPort() {
@@ -407,6 +426,7 @@
     const transNode = document.createElement("div");
     transNode.className = "oit-bilingual-block oit-loading-hint";
     transNode.setAttribute("data-oit-theme", settings.uiTheme || "retro-paper");
+    if (settings.uiTheme === "liquid-glass") setGlassTone(transNode, el);
     if (/^H[1-6]$/.test(el.tagName)) {
       transNode.classList.add("oit-bilingual-inline");
     }

@@ -1,5 +1,5 @@
 /**
- * 沉浸式双语译林 v2.0 - 弹窗控制脚本 (Popup)
+ * 沉浸式双语译林 - 弹窗控制脚本 (Popup)
  * 核心特性：
  * 1. 一级功能图标导航 + 二级设置子菜单切换
  * 2. 四种插件界面语言实时国际化 (简体中文 zh-CN / 繁體中文 zh-TW / English en / 日本語 ja)
@@ -7,9 +7,9 @@
  * 4. 双翻译引擎切换：本地大模型 (Ollama / OpenAI 兼容服务) 与 Google 在线翻译
  */
 
+const versionLabel = `v${chrome.runtime.getManifest().version}`;
 const UI_I18N = {
   "zh-CN": {
-    edition: "VOL. II · EDITION v2.0",
     logoBadge: "译",
     appTitle: "沉浸式双语译林",
     statusChecking: "检测中...",
@@ -24,7 +24,7 @@ const UI_I18N = {
     navSubControls: "划词 · 悬停 · 悬浮球",
     navTitleControls: "交互与快捷键",
     navTitleGuide: "指南与关于",
-    navSubGuide: "说明书 · Azhou v2.0",
+    navSubGuide: `说明书 · Azhou ${versionLabel}`,
     backMain: "返回主菜单",
     panelTitleTranslate: "语种与翻译引擎",
     labelLangDirection: "翻译语种方向",
@@ -100,7 +100,6 @@ const UI_I18N = {
     }
   },
   "zh-TW": {
-    edition: "VOL. II · EDITION v2.0",
     logoBadge: "譯",
     appTitle: "沉浸式雙語譯林",
     statusChecking: "檢測中...",
@@ -115,7 +114,7 @@ const UI_I18N = {
     navSubControls: "劃詞 · 懸停 · 懸浮球",
     navTitleControls: "互動與快捷鍵",
     navTitleGuide: "指南與關於",
-    navSubGuide: "說明書 · Azhou v2.0",
+    navSubGuide: `說明書 · Azhou ${versionLabel}`,
     backMain: "返回主選單",
     panelTitleTranslate: "語種與翻譯引擎",
     labelLangDirection: "翻譯語種方向",
@@ -191,7 +190,6 @@ const UI_I18N = {
     }
   },
   "en": {
-    edition: "VOL. II · EDITION v2.0",
     logoBadge: "Tr",
     appTitle: "Immersive Bilingual Press",
     statusChecking: "Checking...",
@@ -206,7 +204,7 @@ const UI_I18N = {
     navSubControls: "Select · Alt · Float Ball",
     navTitleControls: "Shortcuts & Controls",
     navTitleGuide: "Guide & About",
-    navSubGuide: "Manual · Azhou v2.0",
+    navSubGuide: `Manual · Azhou ${versionLabel}`,
     backMain: "Back to Menu",
     panelTitleTranslate: "Languages & Engine",
     labelLangDirection: "Language Pair",
@@ -282,7 +280,6 @@ const UI_I18N = {
     }
   },
   "ja": {
-    edition: "VOL. II · EDITION v2.0",
     logoBadge: "訳",
     appTitle: "没入型対訳プレス",
     statusChecking: "確認中...",
@@ -297,7 +294,7 @@ const UI_I18N = {
     navSubControls: "選択・Alt・フローティング",
     navTitleControls: "操作とショートカット",
     navTitleGuide: "使い方と開発者情報",
-    navSubGuide: "ガイド · Azhou v2.0",
+    navSubGuide: `ガイド · Azhou ${versionLabel}`,
     backMain: "メインへ戻る",
     panelTitleTranslate: "翻訳言語とエンジン",
     labelLangDirection: "翻訳言語ペア",
@@ -521,7 +518,11 @@ function applyUiLanguage(langCode) {
   });
 
   // 头部与主视图文案
-  document.getElementById("masthead-edition").textContent = dict.edition;
+  document.title = `${dict.appTitle} ${versionLabel}`;
+  document.getElementById("masthead-edition").textContent = `VOL. II · EDITION ${versionLabel}`;
+  document.querySelectorAll(".version-pill, .version-badge-inline").forEach(badge => {
+    badge.textContent = versionLabel;
+  });
   document.getElementById("logo-badge-text").textContent = dict.logoBadge;
   document.getElementById("app-title").textContent = dict.appTitle;
   document.getElementById("nav-section-label").textContent = dict.navSectionLabel;
