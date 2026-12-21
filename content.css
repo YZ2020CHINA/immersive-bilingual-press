@@ -116,6 +116,10 @@
   50% { opacity: 0.15; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .oit-streaming-cursor::after { animation: none; }
+}
+
 /* 等待队列中的占位提示 */
 .oit-loading-hint {
   color: #78654e !important;

@@ -19,6 +19,7 @@ const DEFAULT_SETTINGS = {
   uiTheme: "liquid-glass",
   uiLang: "zh-CN", // "zh-CN" | "zh-TW" | "en" | "ja"
   enableSelection: true,
+  enableTypewriter: true,
   enableAltHover: false,
   enableFloatingBall: false
 };

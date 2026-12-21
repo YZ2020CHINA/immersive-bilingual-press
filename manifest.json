@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ollama & Google 沉浸式双语网页翻译 (复古书报 / 液态玻璃 / 末日琥珀)",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "支持多语种互译、本地 Ollama/OpenAI 兼容大模型与在线 Google 翻译自由切换，内置复古报刊书籍、液态玻璃与末日琥珀三套视觉主题。",
   "permissions": [
     "storage",

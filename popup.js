@@ -69,6 +69,8 @@ const UI_I18N = {
     swTitleAltHover: "⌨️ Alt 悬停段落翻译",
     swDescAltHover: "鼠标指针悬停在段落上按一下 Alt 键，即刻单独翻译或还原该段",
     swTitleBall: "🔖 页面悬浮球",
+    swTitleTypewriter: "⌨️ 译文打字动效",
+    swDescTypewriter: "逐字显示译文，长段落自动加快。系统开启“减少动态效果”时直接显示。",
     swDescBall: "悬停展开，点击翻译或还原整页。拖动可吸附到任意边缘，松手后记住位置。",
     panelTitleGuide: "使用指南与关于",
     guideSectionTitle: "📖 核心功能使用说明",
@@ -160,6 +162,8 @@ const UI_I18N = {
     swTitleAltHover: "⌨️ Alt 懸停段落翻譯",
     swDescAltHover: "滑鼠游標懸停在段落上按一下 Alt 鍵，即刻單獨翻譯或還原該段",
     swTitleBall: "🔖 頁面懸浮球",
+    swTitleTypewriter: "⌨️ 譯文打字動效",
+    swDescTypewriter: "逐字顯示譯文，長段落自動加快。系統開啟「減少動態效果」時直接顯示。",
     swDescBall: "移入展開，點擊翻譯或還原整頁。拖曳至任一邊緣即可吸附並記住位置。",
     panelTitleGuide: "使用指南與關於",
     guideSectionTitle: "📖 核心功能使用說明",
@@ -251,6 +255,8 @@ const UI_I18N = {
     swTitleAltHover: "⌨️ Alt + Hover Paragraph",
     swDescAltHover: "Hover over a paragraph and press Alt to translate or restore it individually",
     swTitleBall: "🔖 Floating Button",
+    swTitleTypewriter: "⌨️ Typewriter Effect",
+    swDescTypewriter: "Reveal translations one character at a time. Long passages speed up. Reduced motion skips the effect.",
     swDescBall: "Hover to reveal, click to translate or restore the page. Drag to any edge to save its position.",
     panelTitleGuide: "User Guide & About",
     guideSectionTitle: "📖 Feature Guide",
@@ -342,6 +348,8 @@ const UI_I18N = {
     swTitleAltHover: "⌨️ Alt ホバー段落翻訳",
     swDescAltHover: "段落にカーソルを合わせて Alt キーを押すと、その段落だけを翻訳/復元",
     swTitleBall: "🔖 フローティングボタン",
+    swTitleTypewriter: "⌨️ タイプライター効果",
+    swDescTypewriter: "訳文を一文字ずつ表示します。長文では自動で加速し、視差効果の軽減が有効な場合は即時表示します。",
     swDescBall: "ホバーで表示、クリックで対訳を切り替えます。画面の四辺にドラッグすると位置が保存されます。",
     panelTitleGuide: "使い方ガイドと開発者情報",
     guideSectionTitle: "📖 主な機能の使い方",
@@ -411,6 +419,7 @@ const helpBox = document.getElementById("help-box");
 const swSelection = document.getElementById("sw-selection");
 const swAltHover = document.getElementById("sw-alt-hover");
 const swFloatingBall = document.getElementById("sw-floating-ball");
+const swTypewriter = document.getElementById("sw-typewriter");
 
 let isCurrentTabTranslated = false;
 let cachedModels = [];
@@ -425,6 +434,7 @@ let currentConfig = {
   uiTheme: "liquid-glass",
   uiLang: "zh-CN",
   enableSelection: true,
+  enableTypewriter: true,
   enableAltHover: false,
   enableFloatingBall: false
 };
@@ -484,6 +494,7 @@ async function initPopup() {
   swSelection.checked = currentConfig.enableSelection !== false;
   swAltHover.checked = currentConfig.enableAltHover === true;
   swFloatingBall.checked = currentConfig.enableFloatingBall === true;
+  swTypewriter.checked = currentConfig.enableTypewriter !== false;
 
   updateMainViewSummaries();
 
@@ -590,6 +601,8 @@ function applyUiLanguage(langCode) {
   document.getElementById("sw-desc-althover").textContent = dict.swDescAltHover;
   document.getElementById("sw-title-ball").textContent = dict.swTitleBall;
   document.getElementById("sw-desc-ball").textContent = dict.swDescBall;
+  document.getElementById("sw-title-typewriter").textContent = dict.swTitleTypewriter;
+  document.getElementById("sw-desc-typewriter").textContent = dict.swDescTypewriter;
 
   // 二级面板 4：使用指南与关于我
   document.getElementById("panel-title-guide").textContent = dict.panelTitleGuide;
@@ -889,6 +902,10 @@ swAltHover.addEventListener("change", () => {
 
 swFloatingBall.addEventListener("change", () => {
   chrome.storage.local.set({ enableFloatingBall: swFloatingBall.checked });
+});
+
+swTypewriter.addEventListener("change", () => {
+  chrome.storage.local.set({ enableTypewriter: swTypewriter.checked });
 });
 
 // 4.9 开启/还原整页双语对照

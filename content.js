@@ -134,6 +134,7 @@
     uiTheme: "liquid-glass",
     uiLang: "zh-CN",
     enableSelection: true,
+    enableTypewriter: true,
     enableAltHover: false,
     enableFloatingBall: false,
     oitBallDock: { edge: "right", ratio: 0.42 }
@@ -143,6 +144,10 @@
   let port = null;
   let reqCounter = 0;
   const pendingCallbacks = new Map();
+  const typing = new Map();
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  let typingFrame = null;
 
   let activeCount = 0;
   const translationQueue = [];
@@ -189,6 +194,7 @@
     applyThemeToInjectedElements();
     updateFloatingBallVisibility();
     updateFloatingBallState();
+    if (!settings.enableTypewriter) finishTyping();
 
     if (engineOrLangChanged && isPageTranslated) {
       stopPageTranslation();
@@ -245,6 +251,71 @@
     const text = getComputedStyle(source).color;
     const lightText = text.startsWith("rgb") && brightness(text.match(/[\d.]+/g).map(Number)) >= 140;
     block.dataset.oitGlassTone = lightText ? "dark" : "light";
+  }
+
+  function showTranslation(node, text, done) {
+    typing.delete(node);
+    node.textContent = text;
+    if (done) node.classList.remove("oit-streaming-cursor");
+  }
+
+  function finishTyping() {
+    for (const [node, state] of typing) {
+      showTranslation(node, state.text, state.done);
+    }
+  }
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) finishTyping();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) finishTyping();
+  });
+
+  function animateTyping(now) {
+    for (const [node, state] of typing) {
+      if (!node.isConnected) {
+        typing.delete(node);
+        continue;
+      }
+      const length = state.text.length - state.from;
+      const duration = Math.min(950, length * 32);
+      const count = Math.max(1, Math.floor((now - state.start) * length / duration));
+      if (count >= length) {
+        showTranslation(node, state.text, state.done);
+      } else if (state.from + count > node.textContent.length) {
+        const part = state.segments.containing(state.from + count - 1);
+        node.textContent = state.text.slice(0, part.index + part.segment.length);
+      }
+    }
+    typingFrame = typing.size ? requestAnimationFrame(animateTyping) : null;
+  }
+
+  function renderTranslation(node, text, done = false) {
+    if (!done && (!text || text === "...")) return;
+    if (!settings.enableTypewriter || reducedMotion.matches || document.hidden || node.textContent === text) {
+      showTranslation(node, text, done);
+      return;
+    }
+
+    const previous = typing.get(node);
+    const visible = node.textContent;
+    const segments = graphemes.segment(text);
+    let from = 0;
+    while (from < visible.length && visible[from] === text[from]) from++;
+    if (from < text.length) from = segments.containing(from).index;
+    if (from !== visible.length) node.textContent = text.slice(0, from);
+    if (from === text.length) {
+      showTranslation(node, text, done);
+      return;
+    }
+    const continuing = previous && text.startsWith(previous.text);
+    typing.set(node, {
+      text, done, segments,
+      from: continuing ? previous.from : from,
+      start: continuing ? previous.start : performance.now()
+    });
+    if (typingFrame === null) typingFrame = requestAnimationFrame(animateTyping);
   }
 
   function getPort() {
@@ -450,20 +521,18 @@
 
       const reqId = requestStreamingTranslation(sourceText, {
         onChunk: fullText => {
-          transNode.textContent = fullText || "...";
+          renderTranslation(transNode, fullText);
         },
         onDone: fullText => {
-          transNode.classList.remove("oit-streaming-cursor");
-          transNode.textContent = fullText || sourceText;
+          renderTranslation(transNode, fullText || sourceText, true);
           el.dataset.oitState = "translated";
           delete el.dataset.oitReqId;
           activeCount = Math.max(0, activeCount - 1);
           processNextInQueue();
         },
         onError: errMsg => {
-          transNode.classList.remove("oit-streaming-cursor");
+          showTranslation(transNode, `${i18n().errorPrefix}${errMsg}`, true);
           transNode.classList.add("oit-error-text");
-          transNode.textContent = `${i18n().errorPrefix}${errMsg}`;
           el.dataset.oitState = "error";
           delete el.dataset.oitReqId;
           activeCount = Math.max(0, activeCount - 1);
@@ -498,10 +567,17 @@
     if (el.dataset.oitReqId) {
       cancelStreamingRequest(el.dataset.oitReqId);
       delete el.dataset.oitReqId;
+      activeCount = Math.max(0, activeCount - 1);
+      processNextInQueue();
     }
     const blocks = el.querySelectorAll(":scope > .oit-bilingual-block");
-    blocks.forEach(b => b.remove());
+    blocks.forEach(removeTranslationNode);
     delete el.dataset.oitState;
+  }
+
+  function removeTranslationNode(node) {
+    typing.delete(node);
+    node.remove();
   }
 
   function startPageTranslation() {
@@ -544,14 +620,11 @@
     translationQueue.length = 0;
     activeCount = 0;
 
-    if (port) {
-      try {
-        port.postMessage({ action: "CANCEL_ALL" });
-      } catch (_) {}
+    for (const requestId of pendingCallbacks.keys()) {
+      if (requestId !== currentSelectionReqId) cancelStreamingRequest(requestId);
     }
-    pendingCallbacks.clear();
 
-    document.querySelectorAll(".oit-bilingual-block").forEach(node => node.remove());
+    document.querySelectorAll(".oit-bilingual-block").forEach(removeTranslationNode);
     document.querySelectorAll("[data-oit-state]").forEach(el => {
       delete el.dataset.oitState;
       delete el.dataset.oitReqId;
@@ -650,6 +723,7 @@
       currentSelectionReqId = null;
     }
     if (selectionPopup) {
+      typing.delete(selectionPopup.querySelector("#oit-popup-content"));
       selectionPopup.remove();
       selectionPopup = null;
     }
@@ -765,7 +839,7 @@
 
     closeBtn.addEventListener("click", closeSelectionPopup);
     copyBtn.addEventListener("click", () => {
-      const txt = contentEl.textContent || "";
+      const txt = typing.get(contentEl)?.text ?? contentEl.textContent;
       navigator.clipboard.writeText(txt).then(() => {
         copyBtn.textContent = i18n().copied;
         setTimeout(() => {
@@ -779,18 +853,16 @@
     currentSelectionReqId = requestStreamingTranslation(sourceText, {
       onChunk: (fullText, usedModel) => {
         if (usedModel && modelEl) modelEl.textContent = usedModel;
-        contentEl.textContent = fullText || "...";
+        renderTranslation(contentEl, fullText);
       },
       onDone: (fullText, usedModel) => {
         if (usedModel && modelEl) modelEl.textContent = usedModel;
-        contentEl.classList.remove("oit-streaming-cursor");
-        contentEl.textContent = fullText || sourceText;
+        renderTranslation(contentEl, fullText || sourceText, true);
         currentSelectionReqId = null;
       },
       onError: errMsg => {
-        contentEl.classList.remove("oit-streaming-cursor");
+        showTranslation(contentEl, `${i18n().errorPrefix}${errMsg}`, true);
         contentEl.classList.add("oit-error-text");
-        contentEl.textContent = `${i18n().errorPrefix}${errMsg}`;
         currentSelectionReqId = null;
       }
     });

@@ -1,4 +1,4 @@
-# 沉浸式双语译林 · Immersive Bilingual Press `v2.1.0`
+# 沉浸式双语译林 · Immersive Bilingual Press `v2.2.0`
 
 [简体中文](#zh-cn) · [繁體中文](#zh-tw) · [English](#english) · [日本語](#japanese) · [下载最新版 ZIP / Download](https://github.com/YZ2020CHINA/immersive-bilingual-press/archive/refs/heads/main.zip)
 
@@ -49,7 +49,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 
 **沉浸式双语译林 (Immersive Bilingual Press)** 是一款基于 Chrome / Edge Manifest V3 标准开发的开源双语网页对照翻译扩展。支持**本地大模型 (Ollama / OpenAI 兼容接口)** 与**在线 Google 翻译**双引擎无缝切换，内置**「复古报刊书籍」「液态玻璃」「末日琥珀」**三套视觉主题，并提供**简体中文、繁體中文、English、日本語**四种插件界面语言。
 
-**v2.1.0 更新**：新增末日琥珀主题，更新液态玻璃按键和选中反馈。悬浮球支持自动收起、四边吸附和位置记忆。
+**v2.2.0 更新**：整页、Alt 悬停和划词翻译的译文会逐字显现，长段落自动加快。划词卡片的「复制」会复制已收到的全部译文，不用等动画结束。可在「交互与快捷键 → 译文打字动效」关闭；系统开启「减少动态效果」时自动跳过。
 
 ### ✨ 核心特性
 
@@ -57,7 +57,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 | :--- | :--- |
 | **🌍 多语种自由互译** | 支持源语言自动检测及简中、繁中、英、日、韩、法、德、西、俄、葡、阿等 12 种语言任意互译，内置 `⇄` 一键互换与跨语种防复读校验（彻底解决中文译日语等场景不翻译的问题）。 |
 | **⚡ 本地大模型 + Google 双引擎** | 既可调用本地 [Ollama](https://ollama.com/) 或 OpenAI 兼容服务（LM Studio / vLLM / llama.cpp），支持**手动输入添加任意本地模型**（如 `gemma3:4b`、`gemma4`、`qwen2.5:7b`、`deepseek-r1` 等）并自动过滤 `<think>` 思考标签；也可一键切换至免 API Key 的 **Google 在线神经网络翻译**。 |
-| **三套视觉主题** | 新安装默认使用**「液态玻璃」**，可在「外观与语言」切换到**「复古报刊书籍」**或采用短行程机械按键的**「末日琥珀」**。交互开关默认仅开启鼠标划词翻译；Alt 悬停翻译和右侧悬浮球可在「交互与快捷键」中开启。更新保留已有设置。 |
+| **三套视觉主题** | 新安装默认使用**「液态玻璃」**，可在「外观与语言」切换到**「复古报刊书籍」**或采用短行程机械按键的**「末日琥珀」**。默认开启鼠标划词翻译和译文打字动效；Alt 悬停翻译和右侧悬浮球可在「交互与快捷键」中开启。更新保留已有设置。 |
 | **🧭 极简一级图标矩阵 + 二级菜单** | 一级主面板仅保留核心双语开关与 4 枚随主题变换风格的定制矢量图标（复古雕版印章 SVG / 液态折射高光 SVG），所有详细配置收纳于流畅的二级子菜单中。 |
 | **🗣️ 四国插件界面语言** | 插件内置**简体中文、繁體中文、English、日本語**界面切换，弹窗与网页内划词卡片、悬浮书签实时同步。 |
 
@@ -91,7 +91,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 
 **沉浸式雙語譯林 (Immersive Bilingual Press)** 是一款基於 Chrome / Edge Manifest V3 標準開發的雙語網頁對照翻譯擴充功能。支援**本地大型語言模型 (Ollama / OpenAI 相容介面)** 與**線上 Google 翻譯**雙引擎自由切換，內建**「復古報刊書籍」「液態玻璃」「末日琥珀」**三套主題風格，並支援**簡體中文、繁體中文、English、日本語**四種介面語言。
 
-**v2.1.0 更新**：新增末日琥珀主題，更新液態玻璃按鍵與選取效果。懸浮球可自動收起、吸附至四邊並記住位置。
+**v2.2.0 更新**：整頁、Alt 懸停和劃詞翻譯會逐字顯示譯文，長段落自動加快。劃詞卡片可直接複製已收到的全部譯文。可在「互動與快捷鍵 → 譯文打字動效」關閉；系統開啟「減少動態效果」時自動略過。
 
 ### ✨ 核心亮點
 
@@ -99,7 +99,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 | :--- | :--- |
 | **🌍 多語種自由互譯** | 支援自動檢測來源語言及簡中、繁中、英、日、韓、法、德、西、俄、葡、阿等 12 種語言任意互譯，內建 `⇄` 一鍵互換與跨語種防複讀校驗。 |
 | **⚡ 本地大模型 + Google 雙引擎** | 支援自動讀取本地 [Ollama](https://ollama.com/) 模型或**手動輸入新增任意本地模型**（如 `gemma3:4b`、`qwen2.5:7b`、`deepseek-r1` 等），自動相容 `/api/chat`、`/api/generate` 與 `/v1/chat/completions`；亦可一鍵切換為免設定的 **Google 線上翻譯**。 |
-| **三套視覺主題** | 新安裝預設使用**「液態玻璃」**，可切換為**「復古報刊書籍」**或**「末日琥珀」**。互動開關預設僅開啟滑鼠劃詞翻譯，Alt 懸停翻譯和右側懸浮球可自行啟用。更新時保留已有設定。 |
+| **三套視覺主題** | 新安裝預設使用**「液態玻璃」**，可切換為**「復古報刊書籍」**或**「末日琥珀」**。預設開啟滑鼠劃詞翻譯和譯文打字動效，Alt 懸停翻譯和右側懸浮球可自行啟用。更新時保留已有設定。 |
 | **🧭 一級圖示導覽 + 二級設定選單** | 一級頁面僅呈現核心開關與 4 枚隨整體 UI 風格切換的專屬向量圖示，所有進階設定均收納於二級選單。 |
 
 ### 🚀 安裝與使用說明
@@ -125,7 +125,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 
 **Immersive Bilingual Press** is a zero-build Chrome / Edge Manifest V3 browser extension for side-by-side bilingual webpage translation, text selection popups, and `Alt`-hover paragraph translation. It combines **Local LLMs (Ollama / OpenAI-compatible APIs)** and **Online Google Translate** with three visual themes: **Vintage Press**, **Liquid Glass**, and **Wasteland Amber**.
 
-**New in v2.1.0:** Try the mechanical keys in Wasteland Amber or the redesigned controls in Liquid Glass. The floating button hides when idle, snaps to any edge and remembers its position.
+**New in v2.2.0:** Page, Alt-hover and selection translations appear character by character, speeding up for longer passages. Copy in the selection popup includes all text received so far. Disable the effect under **Shortcuts & Controls → Typewriter Effect**. Reduced motion skips it automatically.
 
 ### ✨ Key Features
 
@@ -133,7 +133,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 | :--- | :--- |
 | **🌍 Multi-Language Any-to-Any Translation** | Translate seamlessly between 12+ languages (Simplified Chinese, Traditional Chinese, English, Japanese, Korean, French, German, Spanish, Russian, Portuguese, Arabic) with Auto-Detect and one-click language swap (`⇄`). |
 | **⚡ Dual Engine: Local LLM + Google Translate** | Run completely locally via [Ollama](https://ollama.com/) (`/api/chat`, `/api/generate`, or OpenAI-compatible `/v1/chat/completions`), manually add any custom local model (`qwen2.5`, `deepseek-r1`, `llama3`, `gemma3:4b`, `gemma4`), or switch to zero-config **Google Translate** anytime. |
-| **Three visual themes** | New installations use **Liquid Glass** and enable only text selection among the three interaction switches. You can switch to **Vintage Press** or **Wasteland Amber**, or enable Alt-hover and the floating badge. Updates preserve saved preferences. |
+| **Three visual themes** | New installations use **Liquid Glass** with text selection and the typewriter effect enabled. You can switch to **Vintage Press** or **Wasteland Amber**, or enable Alt-hover and the floating badge. Updates preserve saved preferences. |
 | **🧭 Clean 2-Level Menu Architecture** | The Level-1 main view stays clean with the primary action button and a 2×2 grid of theme-adaptive custom SVG icons, while detailed settings live neatly inside Level-2 sub-menus. |
 | **🗣️ 4 UI Languages** | Full interface localization in **简体中文**, **繁體中文**, **English**, and **日本語**. |
 
@@ -160,7 +160,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 
 **没入型対訳プレス (Immersive Bilingual Press)** は、Chrome / Edge (Manifest V3) に対応したWebページ二言語対訳・選択テキスト翻訳拡張機能です。**ローカル LLM (Ollama / OpenAI 互換 API)** と **Google オンライン翻訳**のデュアルエンジンを搭載し、**「レトロ新聞・書籍」「リキッドガラス」「終末の琥珀」**の3種類のビジュアルテーマ、さらに**簡体字中国語・繁体字中国語・英語・日本語**の4言語UI切り替えに対応しています。
 
-**v2.1.0 の変更点**：「終末の琥珀」を追加し、リキッドガラスのボタンと選択表示を改善しました。フローティングボタンは自動で隠れ、画面の四辺に吸着して位置を記憶します。
+**v2.2.0 の変更点**：ページ全体・Alt ホバー・選択テキストの訳文を一文字ずつ表示し、長文では自動で加速します。選択翻訳では受信済みの訳文をすぐにコピーできます。「操作とショートカット → タイプライター効果」でオフにできます。システムで動きを減らす設定が有効な場合は即時表示します。
 
 ### ✨ 主な特徴
 
@@ -168,7 +168,7 @@ Select text for a quick translation, or press `Alt + A` to read the whole page i
 | :--- | :--- |
 | **🌍 多言語間の相互翻訳** | 自動検出および中国語（簡体字・繁体字）、日本語、英語、韓国語、フランス語、ドイツ語、スペイン語、ロシア語、ポルトガル語、アラビア語間の相互翻訳に対応。中国語から日本語への翻訳も自然かつ正確に出力します。 |
 | **⚡ ローカル LLM + Google 翻訳のデュアルエンジン** | [Ollama](https://ollama.com/) の自動検出に加え、任意のローカルモデル（`gemma3:4b`、`qwen2.5:7b`、`deepseek-r1` など）の手動追加に対応。推論モデルの `<think>` タグも自動除去します。設定不要の **Google オンライン翻訳**へのワンクリック切り替えも可能です。 |
-| **3種類のテーマ** | 初期設定は**「リキッドガラス」**で、3つの操作設定のうち選択テキスト翻訳のみが有効です。**「レトロ新聞・書籍」**や**「終末の琥珀」**への切り替えや、Alt ホバー翻訳とフローティングボタンの有効化も可能です。更新時には設定が保持されます。 |
+| **3種類のテーマ** | 初期設定は**「リキッドガラス」**で、選択テキスト翻訳とタイプライター効果が有効です。**「レトロ新聞・書籍」**や**「終末の琥珀」**への切り替えや、Alt ホバー翻訳とフローティングボタンの有効化も可能です。更新時には設定が保持されます。 |
 | **🧭 2階層メニューとテーマ連動アイコン** | メイン画面には翻訳開始ボタンとテーマごとにデザインされた4つの機能アイコンのみを配置し、詳細設定はすべてサブメニューに整理しました。 |
 
 ### 🚀 インストールと使い方
